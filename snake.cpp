@@ -59,6 +59,11 @@ class snake {
         void drawSnake() {
             for (int numSeg = 0; numSeg < length; numSeg++) {
                 DrawRectangle(snakeBody.at(numSeg).x * cell + padding, snakeBody.at(numSeg).y * cell + padding, cell * 0.9, cell * 0.9, snakeColor);
+                if (numSeg == 0) {
+                    //add eyes
+                    DrawRectangle(snakeBody.at(0).x + padding * 2, snakeBody.at(0).y + padding * 2, (cell * 0.20), (cell * 0.20), BLACK);
+                    DrawRectangle(snakeBody.at(0).x + cell - padding * 2, snakeBody.at(0).y + cell - padding * 2, (cell * 0.20), (cell * 0.20), BLACK);
+                }
             }
         }
 };
