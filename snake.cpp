@@ -50,20 +50,33 @@ struct point {
 class snake {
     public:
         std::vector<point> snakeBody = {{4, 4}, {5, 4}, {6, 4}};
-        point snakeHead = snakeBody.front();
-        int length = snakeBody.size();
         char direction = 'L';
-        float padding = cell * 0.05;
+        int padding = static_cast<int> (cell * 0.06f + 0.5f);
+        int miniCell = cell - (2 * padding);
         Color snakeColor = GOLD;
 
         void drawSnake() {
-            for (int numSeg = 0; numSeg < length; numSeg++) {
-                DrawRectangle(snakeBody.at(numSeg).x * cell + padding, snakeBody.at(numSeg).y * cell + padding, cell * 0.9, cell * 0.9, snakeColor);
+            for (int numSeg = 0; numSeg < snakeBody.size(); numSeg++) {
+                //head
                 if (numSeg == 0) {
-                    //add eyes
-                    DrawRectangle(snakeBody.at(0).x + padding * 2, snakeBody.at(0).y + padding * 2, (cell * 0.20), (cell * 0.20), BLACK);
-                    DrawRectangle(snakeBody.at(0).x + cell - padding * 2, snakeBody.at(0).y + cell - padding * 2, (cell * 0.20), (cell * 0.20), BLACK);
+                    DrawRectangle(
+                        snakeBody.at(0).x * cell + padding,
+                        snakeBody.at(0).y * cell + padding,
+                        miniCell,
+                        miniCell,
+                        ORANGE
+                    );
+                    continue;
                 }
+                //body
+                DrawRectangle(
+                    snakeBody.at(numSeg).x * cell + padding,//x
+                    snakeBody.at(numSeg).y * cell + padding,//y
+                    miniCell,//xSize
+                    miniCell,//ySize
+                    snakeColor//color
+                );
+
             }
         }
 };
