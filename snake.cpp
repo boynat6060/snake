@@ -1,7 +1,6 @@
 #include <string>
 #include <iostream>
 #include <deque>
-#include <vector>
 #include "raylib.h"
 #include <ctime>
 #include <cstdlib>
@@ -256,9 +255,22 @@ int main() {
             case GAME:
             {
                 frameCount++;
-                bool moveTick = (frameCount % 20 == 0);//how often we move
+                bool moveTick = (frameCount % 30 == 0);//how often we move
                 bool shouldGrow = false;//shouldnt grow unless we eat an apple
-                bool moveLock = 0;//will be used to prevent double inputs
+
+                //store direction for movement processing
+                if (IsKeyPressed(KEY_LEFT) && Snake.direction != snake::right) {
+                    Snake.direction = snake::left;
+                } 
+                if (IsKeyPressed(KEY_RIGHT) && Snake.direction != snake::left) {
+                    Snake.direction = snake::right;
+                }
+                if (IsKeyPressed(KEY_DOWN) && Snake.direction != snake::up) {
+                    Snake.direction = snake::down;
+                }
+                if (IsKeyPressed(KEY_UP) && Snake.direction != snake::down) {
+                    Snake.direction = snake::up;
+                }
 
                 //triggers a growth if an apple is eaten
                 if (moveTick) {
@@ -267,25 +279,6 @@ int main() {
                         Apple.generatePoint(Snake.snakeBody);
                     }
                     Snake.processMove(shouldGrow);//if its time to move, move
-                    moveLock = false;//reset the lock
-                }
-
-                //store direction for movement processing
-                if (IsKeyPressed(KEY_LEFT) && Snake.direction != snake::right && !moveLock) {
-                    Snake.direction = snake::left;
-                    moveLock = true;
-                } 
-                if (IsKeyPressed(KEY_RIGHT) && Snake.direction != snake::left && !moveLock) {
-                    Snake.direction = snake::right;
-                    moveLock = true;
-                }
-                if (IsKeyPressed(KEY_DOWN) && Snake.direction != snake::up && !moveLock) {
-                    Snake.direction = snake::down;
-                    moveLock = true;
-                }
-                if (IsKeyPressed(KEY_UP) && Snake.direction != snake::down && !moveLock) {
-                    Snake.direction = snake::up;
-                    moveLock = true;
                 }
 
                 Snake.detectWall();
@@ -315,6 +308,7 @@ int main() {
                 if (IsKeyPressed(KEY_ENTER)) {
                     screen = TITLE;
                     Snake.reset();
+                    Apple.generatePoint(Snake.snakeBody);
                     gameResult = -1;
                 }
                 //exit
