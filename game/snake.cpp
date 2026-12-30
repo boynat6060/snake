@@ -338,13 +338,14 @@ int main() {
             switch (screen) {
                 case LOGO:
                 {
-                    DrawText("NCB", (screenWidth - MeasureText("NCB", 30)) / 2, 100, 30, DARKGRAY);//logo
+                    DrawText("NCB", (screenWidth - MeasureText("NCB", 20)) / 2, 100, 30, DARKGRAY);//logo
                 } break;
                 case TITLE:
                 {
                     DrawRectangle(0, 0, screenWidth, screenHeight, DARKPURPLE);
                     centerTextX("Snake!", 40, 40, GREEN);
-                    centerTextX("Press ENTER to begin!", 140, 25, DARKGREEN);
+                    centerTextX("Click the window, then...", 140, 25, DARKGREEN);
+                    centerTextX("Press ENTER to begin!", 215, 25, DARKGREEN);
                 } break;
                 case GAME:
                 {
